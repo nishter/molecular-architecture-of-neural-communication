@@ -4,429 +4,837 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEURAL CODES: A little brain archive</title>
+<title>The Synaptic Index | A Computational Neuroscience Project</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Black+Ops+One&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
-
 :root {
-  --ink: #17152e;
-  --paper: #f5f3e9;
-  --pink: #ff70ae;
-  --orange: #ff9257;
-  --lime: #d8ff55;
-  --blue: #6c7cff;
-  --cyan: #7ce9dc;
-  --purple: #bca3ff;
-  --line: #262342;
+  --cream: #FFF8E9;
+  --paper: #F0E8D6;
+  --navy: #20213E;
+  --pink: #FF4F9A;
+  --lime: #E9F16B;
+  --blue: #5365FF;
+  --mint: #A8EAD8;
+  --ink: #343B50;
+  --muted: #777C87;
+  --line: #C8C0AD;
 }
 
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
 
 body {
-  background: var(--paper);
-  color: var(--ink);
-  font-family: 'Space Grotesk', sans-serif;
+  background: var(--cream);
+  color: var(--navy);
+  font-family: 'DM Sans', sans-serif;
   overflow-x: hidden;
 }
 
-a { color: inherit; text-decoration: none; }
+a { color: inherit; }
 
-.mono {
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
+::selection {
+  background: var(--pink);
+  color: var(--navy);
 }
+
+/* NAVIGATION */
 
 .topbar {
-  background: var(--ink);
-  color: var(--lime);
-  padding: 10px 5%;
-  display: flex;
-  justify-content: space-between;
-  font-size: 10px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-}
-
-nav {
-  padding: 22px 5%;
+  height: 65px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid var(--line);
+  padding: 0 5%;
+  border-bottom: 1px solid var(--navy);
+  background: var(--cream);
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 .logo {
-  font-weight: 700;
-  font-size: 19px;
-  letter-spacing: -1px;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 500;
 }
 
-.logo span { color: #ef5298; }
-
-.navlinks {
+.nav-links {
   display: flex;
   gap: 25px;
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  text-transform: uppercase;
 }
 
-.navlinks a:hover { color: #ef5298; }
+.nav-links a {
+  text-decoration: none;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  transition: color .2s;
+}
+
+.nav-links a:hover {
+  color: var(--pink);
+}
+
+.menu-button {
+  display: none;
+  background: none;
+  border: 0;
+  color: var(--navy);
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+}
+
+/* SCROLL PROGRESS */
+
+.progress-track {
+  height: 3px;
+  background: transparent;
+  position: fixed;
+  top: 65px;
+  left: 0;
+  width: 100%;
+  z-index: 101;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--pink);
+  transition: width .1s linear;
+}
+
+/* HERO */
 
 .hero {
-  padding: 75px 7% 55px;
-  min-height: 650px;
+  min-height: 690px;
+  background: var(--navy);
+  color: var(--cream);
+  padding: 85px 6% 60px;
   position: relative;
   overflow: hidden;
-  background: var(--lime);
 }
 
-.hero-tag {
-  display: inline-block;
-  border: 1px solid var(--ink);
-  padding: 8px 13px;
-  border-radius: 30px;
-  font-size: 10px;
+.hero::after {
+  content: "NEURAL ARCHIVE / 001";
+  position: absolute;
+  right: -35px;
+  top: 100px;
   font-family: 'DM Mono', monospace;
-  text-transform: uppercase;
-  margin-bottom: 35px;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--mint);
+  transform: rotate(90deg);
+}
+
+.hero-label,
+.eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.hero-label {
+  color: var(--lime);
+  margin-bottom: 28px;
+  position: relative;
+  z-index: 3;
 }
 
 .hero h1 {
-  font-size: clamp(65px, 11vw, 145px);
-  line-height: .83;
-  letter-spacing: -10px;
-  max-width: 850px;
   position: relative;
-  z-index: 2;
+  z-index: 3;
+  line-height: .9;
+  margin-bottom: 35px;
 }
 
-.hero h1 span {
-  color: #ef5298;
-  font-style: italic;
+.title-one {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 9vw, 112px);
+  font-weight: 600;
+  letter-spacing: -4px;
+}
+
+.title-two {
+  display: block;
+  font-family: 'Black Ops One', cursive;
+  font-size: clamp(70px, 13vw, 155px);
+  color: var(--pink);
+  letter-spacing: -3px;
 }
 
 .hero-bottom {
   display: flex;
   justify-content: space-between;
   align-items: end;
-  margin-top: 65px;
+  gap: 25px;
   position: relative;
-  z-index: 2;
-}
-
-.hero-description {
-  max-width: 380px;
-  font-size: 15px;
-  line-height: 1.7;
-}
-
-.hero-stamp {
-  width: 155px;
-  height: 155px;
-  border: 2px solid var(--ink);
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  transform: rotate(12deg);
-  font-size: 12px;
-  font-weight: 700;
-  animation: spin 18s linear infinite;
-}
-
-@keyframes spin {
-  to { transform: rotate(372deg); }
-}
-
-.hero-decoration {
-  position: absolute;
-  right: 8%;
-  top: 16%;
-  width: 300px;
-  height: 300px;
-  border: 1px solid rgba(23,21,46,.3);
-  border-radius: 50%;
-}
-
-.hero-decoration::before,
-.hero-decoration::after {
-  content: "";
-  position: absolute;
-  border: 1px solid rgba(23,21,46,.4);
-  border-radius: 50%;
-  inset: 30px;
-}
-
-.hero-decoration::after { inset: 70px; }
-
-.orbit {
-  position: absolute;
-  width: 27px;
-  height: 27px;
-  background: var(--pink);
-  border: 2px solid var(--ink);
-  border-radius: 50%;
-  top: 30px;
-  left: 130px;
-  animation: orbit 8s linear infinite;
-  transform-origin: 20px 120px;
-}
-
-@keyframes orbit {
-  to { transform: rotate(360deg); }
-}
-
-.hero-note {
-  position: absolute;
-  right: 6%;
-  bottom: 28%;
-  background: var(--pink);
-  border: 1px solid var(--ink);
-  padding: 13px;
-  transform: rotate(-8deg);
-  font-size: 11px;
-  font-weight: 700;
   z-index: 3;
 }
 
-.ticker {
-  background: var(--pink);
-  border-bottom: 1px solid var(--ink);
-  border-top: 1px solid var(--ink);
-  padding: 14px 0;
-  overflow: hidden;
-  white-space: nowrap;
+.hero-description {
+  max-width: 440px;
+  color: #DCD9E5;
+  font-size: 15px;
+  line-height: 1.9;
 }
 
-.ticker-track {
-  display: inline-block;
-  animation: ticker 28s linear infinite;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 2px;
-}
-
-@keyframes ticker {
-  to { transform: translateX(-50%); }
-}
-
-section { padding: 95px 7%; }
-
-.section-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  margin-bottom: 40px;
-  gap: 20px;
-}
-
-.section-head h2 {
-  font-size: clamp(38px, 6vw, 72px);
-  letter-spacing: -4px;
-  line-height: .95;
-}
-
-.section-number {
+.hero-meta {
   font-family: 'DM Mono', monospace;
-  font-size: 12px;
+  color: var(--lime);
+  font-size: 10px;
+  line-height: 2;
+  text-align: right;
 }
 
-.intro-grid {
-  display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  gap: 50px;
-  align-items: center;
-}
+/* ORBIT ANIMATION - KEEP */
 
-.intro-text {
-  font-size: 19px;
-  line-height: 1.7;
-  max-width: 600px;
-}
-
-.intro-text strong {
-  background: var(--lime);
-  padding: 2px 5px;
-}
-
-.brain-card {
-  background: var(--purple);
-  border: 1px solid var(--ink);
-  min-height: 330px;
-  padding: 30px;
-  position: relative;
-  overflow: hidden;
-}
-
-.brain-card h3 {
-  font-size: 23px;
-  max-width: 220px;
-  position: relative;
-  z-index: 2;
-}
-
-.brain-art {
+.hero-visual {
   position: absolute;
-  width: 220px;
-  height: 220px;
-  border: 2px solid var(--ink);
-  border-radius: 45% 55% 60% 40%;
-  right: 25px;
-  bottom: 20px;
-  transform: rotate(35deg);
-  animation: float 5s ease-in-out infinite;
+  width: min(36vw, 390px);
+  aspect-ratio: 1;
+  right: 8%;
+  top: 43%;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+  pointer-events: none;
 }
 
-.brain-art::before,
-.brain-art::after {
+.orbit {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(168,234,216,.55);
+  border-radius: 50%;
+  animation: orbitSpin 22s linear infinite;
+}
+
+.orbit::before,
+.orbit::after {
   content: "";
   position: absolute;
-  border: 2px solid var(--ink);
+  inset: 0;
+  border: 1px solid rgba(255,79,154,.48);
   border-radius: 50%;
 }
 
-.brain-art::before {
-  inset: 25px 50px;
+.orbit::before {
+  transform: rotate(48deg) scaleX(.52);
 }
 
-.brain-art::after {
-  inset: 55px 20px;
+.orbit::after {
+  transform: rotate(-48deg) scaleX(.52);
 }
 
-@keyframes float {
-  50% { transform: rotate(42deg) translateY(-12px); }
+.orbit-two {
+  width: 76%;
+  height: 76%;
+  border-color: rgba(233,241,107,.65);
+  animation: orbitSpin 14s linear infinite reverse;
 }
 
-.stats {
+.orbit-two::before {
+  transform: rotate(60deg) scaleX(.62);
+}
+
+.orbit-two::after {
+  transform: rotate(-60deg) scaleX(.62);
+}
+
+.orbit-three {
+  width: 53%;
+  height: 53%;
+  border-style: dashed;
+  border-color: rgba(255,79,154,.7);
+  animation: orbitSpin 28s linear infinite;
+}
+
+.orbit-dot {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: var(--lime);
+  border-radius: 50%;
+  top: 7%;
+  left: 48%;
+  box-shadow: 0 0 15px var(--lime);
+}
+
+.orbit-core {
+  width: 34%;
+  height: 34%;
+  border-radius: 50%;
+  background: var(--paper);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 55px rgba(255,79,154,.2);
+  animation: corePulse 4s ease-in-out infinite;
+  z-index: 2;
+}
+
+.neuron-icon {
+  width: 78%;
+  height: 78%;
+}
+
+.neuron-icon path,
+.neuron-icon circle {
+  stroke: var(--navy);
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.neuron-icon .soma { fill: var(--pink); }
+.neuron-icon .terminal { fill: var(--lime); }
+
+.orbit-caption {
+  position: absolute;
+  bottom: -35px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'DM Mono', monospace;
+  color: var(--mint);
+  font-size: 9px;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+@keyframes orbitSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes corePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+
+/* HERO BOTTOM STRIP */
+
+.hero-strip {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  border: 1px solid var(--ink);
-  margin-top: 55px;
+  border-top: 1px solid #66677D;
+  margin-top: 90px;
+  position: relative;
+  z-index: 3;
 }
 
-.stat {
-  padding: 25px;
-  border-right: 1px solid var(--ink);
+.hero-strip div {
+  padding: 18px 10px 0 0;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  color: #C8C5D3;
+  letter-spacing: 1px;
 }
 
-.stat:last-child { border: none; }
-
-.stat strong {
+.hero-strip strong {
   display: block;
-  font-size: 43px;
-  letter-spacing: -3px;
+  color: var(--lime);
+  font-size: 17px;
+  margin-bottom: 5px;
+  font-family: 'DM Sans', sans-serif;
 }
 
-.stat span {
+/* GENERAL SECTIONS */
+
+.section {
+  padding: 90px 6%;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  margin-bottom: 38px;
+  flex-wrap: wrap;
+}
+
+.eyebrow {
+  color: var(--blue);
+  margin-bottom: 13px;
+}
+
+.section-heading h2,
+.big-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(34px, 5vw, 58px);
+  font-weight: 600;
+  letter-spacing: -1px;
+}
+
+.section-number {
+  font-family: 'Black Ops One', cursive;
+  color: var(--pink);
+  font-size: 38px;
+}
+
+/* INTRO */
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 55px;
+  align-items: start;
+}
+
+.body-copy {
+  max-width: 650px;
+  font-size: 15px;
+  line-height: 2;
+}
+
+.body-copy p + p { margin-top: 18px; }
+
+.highlight-note {
+  padding: 28px;
+  background: var(--lime);
+  border: 1px solid var(--navy);
+  transform: rotate(1deg);
+}
+
+.highlight-note .note-label {
   font-family: 'DM Mono', monospace;
   font-size: 10px;
-  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
 }
 
-.dark-section {
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.dark-section .section-number { color: var(--lime); }
-
-.method-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-}
-
-.method {
-  min-height: 190px;
-  padding: 22px;
-  color: var(--ink);
-  border: 1px solid var(--paper);
-}
-
-.method:nth-child(1) { background: var(--pink); }
-.method:nth-child(2) { background: var(--orange); }
-.method:nth-child(3) { background: var(--cyan); }
-.method:nth-child(4) { background: var(--lime); }
-
-.method .mono { margin-bottom: 25px; }
-
-.method h3 {
-  font-size: 21px;
-  margin-bottom: 10px;
-}
-
-.method p {
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-.diagram-section { background: #e6e1ff; }
-
-.diagram {
-  border: 1px solid var(--ink);
-  background: var(--paper);
-  padding: 30px;
-}
-
-.diagram-flow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  padding: 25px 0;
-}
-
-.diagram-node {
-  border: 1px solid var(--ink);
-  padding: 18px 20px;
-  min-width: 135px;
-  text-align: center;
-  font-weight: 700;
-  font-size: 13px;
-}
-
-.diagram-node:nth-child(1) { background: var(--lime); }
-.diagram-node:nth-child(3) { background: var(--pink); }
-.diagram-node:nth-child(5) { background: var(--cyan); }
-.diagram-node:nth-child(7) { background: var(--orange); }
-
-.arrow {
+.highlight-note p {
+  font-family: 'Playfair Display', serif;
   font-size: 24px;
+  line-height: 1.5;
 }
 
-.diagram-caption {
-  font-size: 11px;
+/* BRAIN PLATE */
+
+.brain-section {
+  background: var(--paper);
+  padding: 80px 6%;
+}
+
+.brain-plate {
+  max-width: 1050px;
+  margin: auto;
+  padding: 22px;
+  border: 1px solid #AAA18F;
+  background: #F5EEDC;
+}
+
+.plate-top,
+.plate-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
   font-family: 'DM Mono', monospace;
-  text-align: center;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #666B77;
+}
+
+.plate-top {
+  border-bottom: 1px solid #AAA18F;
+  padding-bottom: 14px;
+}
+
+.brain-image {
+  display: block;
+  width: min(100%, 850px);
+  height: auto;
+  margin: 25px auto;
+  mix-blend-mode: multiply;
+  filter: sepia(15%) contrast(92%);
+}
+
+.plate-caption {
+  border-top: 1px solid #AAA18F;
+  padding-top: 14px;
+  line-height: 1.8;
+}
+
+/* WALKTHROUGH */
+
+.walkthrough {
+  background: var(--cream);
+}
+
+.walk-intro {
+  max-width: 680px;
+  line-height: 1.9;
+  font-size: 15px;
+  margin-bottom: 45px;
+}
+
+.walk-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 35px;
+  align-items: start;
+}
+
+.walk-index {
+  position: sticky;
+  top: 100px;
+  border-top: 1px solid var(--navy);
+}
+
+.walk-index a {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 8px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  transition: .2s;
+}
+
+.walk-index a:hover {
+  background: var(--lime);
+  padding-left: 14px;
+}
+
+.walk-index span {
+  color: var(--pink);
+}
+
+.walk-steps {
+  border-top: 1px solid var(--navy);
+}
+
+.walk-step {
+  border-bottom: 1px solid var(--navy);
+  padding: 28px 0 34px;
+  scroll-margin-top: 100px;
+}
+
+.step-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+
+.step-number {
+  font-family: 'Black Ops One', cursive;
+  font-size: 30px;
+  color: var(--pink);
+}
+
+.step-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--blue);
+}
+
+.walk-step h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(25px, 3vw, 34px);
+  margin-bottom: 14px;
+}
+
+.walk-step > p {
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 760px;
+  color: #505366;
+}
+
+.step-detail {
+  background: #F1EBDD;
+  border-left: 3px solid var(--blue);
+  padding: 20px;
+  margin-top: 22px;
+}
+
+.step-detail h4 {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.step-detail p,
+.step-detail li {
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.step-detail ul {
+  padding-left: 18px;
+}
+
+.step-detail li + li { margin-top: 5px; }
+
+.code-snippet {
+  margin-top: 18px;
+  padding: 17px;
+  background: var(--navy);
+  color: var(--mint);
+  overflow-x: auto;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  line-height: 1.8;
+  white-space: pre;
+}
+
+.step-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-top: 15px;
 }
 
-.results-section { background: var(--paper); }
+.file-chip {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  padding: 7px 10px;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  overflow-wrap: anywhere;
+}
+
+/* DATA NUMBERS */
+
+.data-section {
+  background: var(--navy);
+  color: var(--cream);
+}
+
+.data-section .eyebrow { color: var(--lime); }
+.data-section .section-heading h2 { color: var(--cream); }
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: #77778A;
+  border: 1px solid #77778A;
+}
+
+.stat {
+  background: var(--navy);
+  padding: 25px 20px;
+  min-height: 150px;
+}
+
+.stat strong {
+  display: block;
+  font-family: 'Black Ops One', cursive;
+  font-size: clamp(28px, 4vw, 42px);
+  color: var(--lime);
+  margin-bottom: 12px;
+}
+
+.stat:nth-child(2) strong { color: var(--pink); }
+.stat:nth-child(3) strong { color: var(--mint); }
+.stat:nth-child(4) strong { color: #A9B3FF; }
+
+.stat span {
+  font-size: 12px;
+  color: #E0DDE9;
+  line-height: 1.6;
+}
+
+/* DONOR TABLE */
+
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 30px;
+  border: 1px solid #77778A;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 620px;
+  text-align: left;
+}
+
+th, td {
+  padding: 15px;
+  border-bottom: 1px solid #62637B;
+  font-size: 12px;
+}
+
+th {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--lime);
+  font-weight: 400;
+}
+
+td { color: #E0DDE9; }
+
+tr:last-child td { border-bottom: 0; }
+
+.group-high { color: var(--pink); }
+.group-ref { color: var(--mint); }
+
+/* PROCESS DIAGRAM */
+
+.process-section {
+  background: var(--mint);
+}
+
+.process-flow {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  align-items: stretch;
+}
+
+.process-box {
+  border: 1px solid var(--navy);
+  padding: 20px 15px;
+  min-height: 160px;
+  position: relative;
+  background: rgba(255,248,233,.35);
+}
+
+.process-box:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  right: -17px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  font-size: 20px;
+  color: var(--navy);
+}
+
+.process-box span {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+}
+
+.process-box h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  margin: 25px 0 10px;
+}
+
+.process-box p {
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* GENE PANEL */
+
+.gene-section { background: var(--paper); }
+
+.gene-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 25px 0;
+}
+
+.gene {
+  border: 1px solid var(--navy);
+  padding: 9px 13px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  background: var(--cream);
+  transition: .2s;
+}
+
+.gene:hover {
+  background: var(--pink);
+  transform: translateY(-3px);
+}
+
+.gene:nth-child(3n) { background: #E6E6F7; }
+.gene:nth-child(4n) { background: #DDF2E9; }
+
+.gene-note {
+  max-width: 750px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: #55596B;
+}
+
+/* RESULTS */
+
+.results-section {
+  background: var(--cream);
+}
 
 .result-intro {
-  max-width: 650px;
-  font-size: 16px;
-  line-height: 1.7;
-  margin-bottom: 40px;
+  max-width: 700px;
+  line-height: 1.9;
+  font-size: 14px;
+  margin-bottom: 35px;
+}
+
+.result-highlight {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin: 30px 0;
+}
+
+.result-number {
+  padding: 25px;
+  border: 1px solid var(--navy);
+  background: #E8E9F8;
+}
+
+.result-number:nth-child(2) {
+  background: #F8DFE9;
+}
+
+.result-number span {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+}
+
+.result-number strong {
+  display: block;
+  font-family: 'Black Ops One', cursive;
+  font-size: clamp(35px, 5vw, 54px);
+  margin: 15px 0 5px;
+  color: var(--blue);
+}
+
+.result-number:nth-child(2) strong { color: #D83B7E; }
+
+.result-number small {
+  font-size: 11px;
+  color: #55596B;
+}
+
+.figures-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-top: 35px;
 }
 
 .figure {
-  border: 1px solid var(--ink);
-  background: #fff;
-  margin-bottom: 28px;
-  overflow: hidden;
+  padding: 12px;
+  border: 1px solid var(--navy);
+  background: white;
+  min-width: 0;
 }
 
 .figure img {
@@ -435,504 +843,1790 @@ section { padding: 95px 7%; }
   height: auto;
 }
 
-.figure-caption {
-  background: var(--lime);
-  border-top: 1px solid var(--ink);
-  padding: 17px 20px;
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  font-size: 12px;
+.figure figcaption {
+  padding: 13px 4px 4px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  line-height: 1.7;
 }
 
-.figure-caption strong { font-size: 14px; }
+.figure-wide { grid-column: 1 / -1; }
 
-.figure-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
-
-.figure-grid .figure { margin: 0; }
-
-.figure-grid .figure-caption {
-  display: block;
-}
-
-.figure-grid .figure-caption p {
-  margin-top: 5px;
-  line-height: 1.5;
-}
-
-.findings {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
-  margin-top: 55px;
+.finding-list {
+  border-top: 1px solid var(--navy);
+  margin-top: 45px;
 }
 
 .finding {
-  border: 1px solid var(--ink);
-  padding: 25px;
-  background: var(--pink);
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
 }
 
-.finding:nth-child(2) { background: var(--cyan); }
-
-.finding h3 {
-  font-size: 30px;
-  margin-bottom: 15px;
+.finding strong {
+  font-family: 'Black Ops One', cursive;
+  font-size: 20px;
+  color: var(--pink);
 }
 
 .finding p {
   font-size: 13px;
-  line-height: 1.7;
-}
-
-.gene-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 18px;
-}
-
-.gene {
-  border: 1px solid var(--ink);
-  border-radius: 30px;
-  padding: 7px 12px;
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-}
-
-.limit-section {
-  background: var(--orange);
-}
-
-.limit-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 45px;
-}
-
-.limit-grid p {
   line-height: 1.8;
-  font-size: 15px;
 }
 
-.limit-list {
-  list-style: none;
+/* LIMITATIONS */
+
+.limitations {
+  background: var(--pink);
 }
 
-.limit-list li {
-  padding: 15px 0;
-  border-bottom: 1px solid var(--ink);
+.limitations-card {
+  max-width: 850px;
+  padding: 35px;
+  border: 1px solid var(--navy);
+  background: var(--cream);
+}
+
+.limitations-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  margin-bottom: 18px;
+}
+
+.limitations-card p {
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.limitations-card ul {
+  padding-left: 20px;
+  margin-top: 15px;
+}
+
+.limitations-card li {
   font-size: 13px;
+  line-height: 1.9;
 }
 
-.limit-list li::before {
-  content: "✳ ";
-  margin-right: 10px;
+/* NEXT STEPS */
+
+.next-section {
+  background: var(--navy);
+  color: var(--cream);
 }
 
-.footer {
-  background: var(--ink);
-  color: var(--paper);
-  padding: 65px 7% 30px;
+.next-section .eyebrow { color: var(--lime); }
+.next-section .section-heading h2 { color: var(--cream); }
+
+.next-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
 }
 
-.footer h2 {
-  font-size: clamp(50px, 9vw, 110px);
-  letter-spacing: -7px;
-  line-height: .9;
+.next-card {
+  padding: 25px;
+  border: 1px solid #77778A;
+  min-height: 180px;
+  transition: .25s;
+}
+
+.next-card:hover {
+  background: #303251;
+  transform: translateY(-5px);
+}
+
+.next-card span {
   color: var(--lime);
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
 }
 
-.footer-bottom {
+.next-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  margin: 28px 0 10px;
+}
+
+.next-card p {
+  color: #D5D3DF;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 30px 6%;
   display: flex;
   justify-content: space-between;
-  border-top: 1px solid #55516e;
-  padding-top: 20px;
-  margin-top: 60px;
+  gap: 15px;
+  flex-wrap: wrap;
+  background: var(--navy);
+  border-top: 1px solid #77778A;
+  color: #C9C6D4;
   font-family: 'DM Mono', monospace;
-  font-size: 10px;
+  font-size: 9px;
+  letter-spacing: 1px;
 }
 
-.small-note {
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  line-height: 1.7;
-  opacity: .7;
+/* SCROLL REVEAL */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .75s ease, transform .75s ease;
 }
 
-@media(max-width: 750px) {
-  .navlinks { gap: 10px; font-size: 8px; }
-  .hero { min-height: 590px; padding-top: 65px; }
-  .hero h1 { letter-spacing: -5px; }
-  .hero-decoration { width: 190px; height: 190px; top: 32%; right: 5%; opacity: .6; }
-  .hero-note { bottom: 22%; }
-  .hero-bottom { align-items: start; }
-  .hero-stamp { width: 100px; height: 100px; font-size: 9px; }
-  .intro-grid, .limit-grid { grid-template-columns: 1fr; }
-  .stats { grid-template-columns: 1fr 1fr; }
-  .stat:nth-child(2) { border-right: none; }
-  .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid var(--ink); }
-  .method-grid { grid-template-columns: 1fr 1fr; }
-  .figure-grid, .findings { grid-template-columns: 1fr; }
-  .section-head h2 { letter-spacing: -2px; }
-  section { padding: 70px 6%; }
-  .footer h2 { letter-spacing: -4px; }
-  .footer-bottom { flex-direction: column; gap: 12px; }
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-@media(max-width: 430px) {
-  .navlinks { gap: 8px; }
-  .logo { font-size: 15px; }
-  .hero-bottom { flex-direction: column; gap: 25px; }
-  .hero-stamp { align-self: end; }
-  .method-grid { grid-template-columns: 1fr; }
-  .diagram-node { min-width: 115px; }
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+  .hero-visual {
+    right: 3%;
+    width: 34vw;
+  }
+
+  .walk-layout {
+    grid-template-columns: 200px 1fr;
+    gap: 25px;
+  }
+
+  .process-flow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .process-box:not(:last-child)::after {
+    display: none;
+  }
+
+  .stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
+
+@media(max-width: 650px) {
+  .topbar { padding: 0 5%; }
+
+  .menu-button { display: block; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    padding: 20px 5%;
+    background: var(--cream);
+    border-bottom: 1px solid var(--navy);
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .nav-links.open { display: flex; }
+
+  .hero {
+    min-height: auto;
+    padding: 60px 6% 40px;
+  }
+
+  .hero::after { display: none; }
+
+  .hero-visual {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 220px;
+    margin: 45px auto 25px;
+  }
+
+  .hero-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .hero-meta { text-align: left; }
+
+  .hero-strip {
+    margin-top: 35px;
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 15px;
+  }
+
+  .section,
+  .brain-section { padding: 60px 5%; }
+
+  .intro-grid,
+  .walk-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .walk-index {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: 20px;
+  }
+
+  .walk-index a { padding: 12px 6px; }
+
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .process-flow { grid-template-columns: 1fr 1fr; }
+
+  .figures-grid,
+  .result-highlight,
+  .next-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .figure-wide { grid-column: auto; }
+
+  .finding {
+    grid-template-columns: 65px 1fr;
+  }
+
+  .brain-plate { padding: 12px; }
+
+  .plate-top,
+  .plate-caption { font-size: 9px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+/* ==========================================
+   HERO REFINEMENT + READABLE RESEARCH PANELS
+   Original orbit and scroll animations retained
+   ========================================== */
+
+/* Give the title, orbit and statistics separate space. */
+.hero {
+  min-height: 820px;
+  display: flex;
+  flex-direction: column;
+  padding: 78px 6% 34px;
+  isolation: isolate;
+}
+
+.hero-label,
+.hero h1,
+.hero-bottom,
+.hero-strip {
+  position: relative;
+  z-index: 3;
+}
+
+.hero h1 {
+  width: min(66%, 900px);
+  margin-bottom: 24px;
+}
+
+.title-one {
+  font-size: clamp(46px, 7.5vw, 106px);
+  letter-spacing: -3px;
+  white-space: nowrap;
+}
+
+.title-two {
+  font-size: clamp(68px, 11.5vw, 148px);
+  letter-spacing: -2px;
+  white-space: nowrap;
+}
+
+.hero-bottom {
+  width: min(53%, 590px);
+  display: block;
+  margin-top: 4px;
+}
+
+.hero-description {
+  max-width: 540px;
+  color: #E8E5EF;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.hero-meta {
+  margin-top: 18px;
+  max-width: 440px;
+  text-align: left;
+  color: var(--lime);
+  line-height: 1.9;
+}
+
+.hero-visual {
+  width: min(34vw, 430px);
+  right: 8%;
+  top: 150px;
+  z-index: 1;
+}
+
+.hero-strip {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 18px;
+  background: var(--navy);
+  z-index: 4;
+}
+
+.orbit-caption {
+  bottom: -28px;
+}
+
+/* High-contrast text on pale research panels. */
+body {
+  color: #292943;
+}
+
+.section,
+.brain-section,
+.walkthrough,
+.results-section,
+.gene-section {
+  color: #292943;
+}
+
+.body-copy,
+.walk-intro,
+.walk-step > p,
+.step-detail p,
+.step-detail li,
+.result-intro,
+.finding p,
+.gene-note,
+.plate-caption,
+.plate-top {
+  color: #414052;
+}
+
+.walk-step h3,
+.section-heading h2,
+.big-heading,
+.step-detail h4 {
+  color: #292943;
+}
+
+.step-detail {
+  background: #EEE7D8;
+  color: #35344A;
+}
+
+.step-detail p,
+.step-detail li {
+  color: #414052;
+}
+
+/* Tables on cream/paper backgrounds. */
+.table-wrap {
+  border-color: #A59B88;
+}
+
+table {
+  color: #34334A;
+}
+
+th {
+  color: #34334A;
+  background: #E4DCCB;
+  font-weight: 600;
+  border-bottom-color: #AAA18F;
+}
+
+td {
+  color: #414052;
+  border-bottom-color: #C8C0AD;
+}
+
+.group-high { color: #C13F75 !important; }
+.group-ref { color: #347F6D !important; }
+
+/* Tables inside the navy data section retain their dark treatment. */
+.data-section .table-wrap {
+  border-color: #77778A;
+}
+
+.data-section th {
+  color: var(--lime);
+  background: #292A49;
+  border-bottom-color: #62637B;
+}
+
+.data-section td {
+  color: #E0DDE9;
+  border-bottom-color: #62637B;
+}
+
+.data-section .group-high { color: #FF79AE !important; }
+.data-section .group-ref { color: #A8EAD8 !important; }
+
+/* Dark sections keep light body copy. */
+.data-section,
+.next-section {
+  color: var(--cream);
+}
+
+.data-section p,
+.data-section li,
+.next-section p {
+  color: #E0DDE9;
+}
+
+/* Responsive hero: the orbit becomes a separate visual row. */
+@media (max-width: 850px) {
+  .hero {
+    min-height: 790px;
+  }
+
+  .hero h1 {
+    width: 68%;
+  }
+
+  .hero-visual {
+    width: min(36vw, 330px);
+    right: 3%;
+    top: 185px;
+  }
+
+  .hero-bottom {
+    width: 58%;
+  }
+
+  .title-one {
+    font-size: clamp(42px, 7vw, 72px);
+  }
+
+  .title-two {
+    font-size: clamp(62px, 10vw, 105px);
+  }
+}
+
+@media (max-width: 650px) {
+  .hero {
+    min-height: auto;
+    display: block;
+    padding: 60px 6% 38px;
+  }
+
+  .hero h1 {
+    width: 100%;
+    margin-bottom: 25px;
+  }
+
+  .title-one {
+    font-size: clamp(39px, 11vw, 66px);
+    letter-spacing: -2px;
+  }
+
+  .title-two {
+    font-size: clamp(64px, 17vw, 105px);
+  }
+
+  .hero-bottom {
+    width: 100%;
+  }
+
+  .hero-meta {
+    text-align: left;
+  }
+
+  .hero-visual {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: min(72vw, 290px);
+    margin: 45px auto 55px;
+  }
+
+  .hero-strip {
+    margin-top: 0;
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 15px;
+  }
+}
+
 </style>
 </head>
 
 <body>
 
-<div class="topbar">
-  <span>Independent research notebook / 001</span>
-  <span>Neuroscience · RNA · Synapses</span>
+<div class="progress-track">
+  <div class="progress-fill" id="progressFill"></div>
 </div>
 
-<nav>
-  <a class="logo" href="#">NEURAL<span>✳</span>CODES</a>
-  <div class="navlinks">
-    <a href="#about">About</a>
-    <a href="#method">Method</a>
-    <a href="#results">Results</a>
-    <a href="#notes">Notes</a>
+<header class="topbar">
+  <div class="logo">S.I. / 001</div>
+
+  <button class="menu-button" id="menuButton" aria-label="Open navigation">
+    MENU +
+  </button>
+
+  <nav class="nav-links" id="navLinks">
+    <a href="#anatomy">ANATOMY</a>
+    <a href="#walkthrough">WALKTHROUGH</a>
+    <a href="#data">DATA</a>
+    <a href="#genes">GENES</a>
+    <a href="#results">RESULTS</a>
+  </nav>
+</header>
+
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <div class="hero-label">
+    A COMPUTATIONAL NEUROSCIENCE PROJECT / 2026
   </div>
-</nav>
-
-<header class="hero">
-  <div class="hero-decoration">
-    <div class="orbit"></div>
-  </div>
-
-  <div class="hero-note">brain data club<br>est. 2026 ✳</div>
-
-  <div class="hero-tag">01 / computational neuroscience archive</div>
 
   <h1>
-    NEURAL<br>
-    <span>CODES.</span>
+    <span class="title-one">THE SYNAPTIC</span>
+    <span class="title-two">INDEX.</span>
   </h1>
 
   <div class="hero-bottom">
     <p class="hero-description">
-      A little investigation into the language of neurons.
-      Exploring synaptic gene expression across excitatory
-      and inhibitory cells in Alzheimer's disease.
+      A molecular exploration of neuronal communication.
+      Following the journey from human brain tissue to
+      single-nucleus data, gene expression and synaptic
+      molecular patterns associated with Alzheimer's disease.
     </p>
 
-    <div class="hero-stamp">
-      RNA<br>MEETS<br>NEURONS
+    <div class="hero-meta">
+      PROJECT 001<br>
+      HUMAN BRAIN<br>
+      SINGLE-NUCLEUS RNA SEQUENCING
     </div>
   </div>
-</header>
 
-<div class="ticker">
-  <div class="ticker-track">
-    SYNAPSES ✳ NEURONS ✳ GENE EXPRESSION ✳ BRAIN DATA ✳
-    NEUROSCIENCE ✳ SYNAPSES ✳ NEURONS ✳ GENE EXPRESSION ✳
-    BRAIN DATA ✳ NEUROSCIENCE ✳
+  <!-- THE ORIGINAL ROTATING ORBIT ANIMATION -->
+
+  <div class="hero-visual" aria-hidden="true">
+
+    <div class="orbit">
+      <div class="orbit-dot"></div>
+    </div>
+
+    <div class="orbit orbit-two"></div>
+    <div class="orbit orbit-three"></div>
+
+    <div class="orbit-core">
+      <svg class="neuron-icon" viewBox="0 0 100 100"
+           xmlns="http://www.w3.org/2000/svg">
+
+        <path d="M48 43 C39 31 30 28 21 18
+                 M31 29 L20 30 M25 23 L27 12
+                 M47 43 C35 43 26 39 14 42
+                 M24 40 L15 34
+                 M49 42 C43 29 43 19 46 9
+                 M44 20 L36 14
+                 M53 42 C63 30 72 25 82 20
+                 M72 26 L75 14
+                 M58 43 C70 41 80 43 90 50
+                 M80 43 L87 34
+                 M57 55 C70 64 76 73 80 86
+                 M75 73 L88 73
+                 M47 57 C39 68 32 78 31 91
+                 M34 77 L21 78
+                 M43 55 C30 59 21 66 14 76
+                 M23 66 L13 62"/>
+
+        <path d="M51 57 C53 68 55 76 54 88
+                 M54 88 L48 95
+                 M54 88 L61 95"/>
+
+        <circle class="soma" cx="51" cy="49" r="12"/>
+        <circle cx="51" cy="49" r="4" fill="#20213E" stroke="none"/>
+
+        <circle class="terminal" cx="20" cy="18" r="2.5"/>
+        <circle class="terminal" cx="14" cy="42" r="2.5"/>
+        <circle class="terminal" cx="46" cy="9" r="2.5"/>
+        <circle class="terminal" cx="82" cy="20" r="2.5"/>
+        <circle class="terminal" cx="90" cy="50" r="2.5"/>
+        <circle class="terminal" cx="80" cy="86" r="2.5"/>
+        <circle class="terminal" cx="31" cy="91" r="2.5"/>
+        <circle class="terminal" cx="14" cy="76" r="2.5"/>
+      </svg>
+    </div>
+
+    <div class="orbit-caption">NEURONAL COMMUNICATION / LIVE</div>
   </div>
-</div>
 
-<section id="about">
-  <div class="section-head">
+  <div class="hero-strip">
+    <div><strong>84</strong>MTG DONOR FILES EXPLORED</div>
+    <div><strong>04</strong>SELECTED PILOT DONORS</div>
+    <div><strong>37</strong>SYNAPTIC GENES</div>
+    <div><strong>02</strong>NEURONAL POPULATIONS</div>
+  </div>
+
+</section>
+
+
+<!-- INTRODUCTION -->
+
+<section class="section reveal">
+
+  <div class="section-heading">
     <div>
-      <div class="mono">01 / the little introduction</div>
-      <h2>What are we<br>looking at?</h2>
+      <div class="eyebrow">00 / BEGIN HERE</div>
+      <h2>First, the question.</h2>
     </div>
-    <div class="section-number">研究ノート / 001</div>
+    <div class="section-number">00</div>
   </div>
 
   <div class="intro-grid">
-    <p class="intro-text">
-      Neurons communicate through specialised connections
-      called <strong>synapses</strong>. But what happens to the
-      genes involved in this communication in Alzheimer's disease?
 
-      <br><br>
-      This project explores a small collection of synaptic
-      genes across two neuronal populations using
-      single-nucleus RNA sequencing data.
-    </p>
+    <div class="body-copy">
+      <p>
+        The brain is made up of billions of neurons. These cells
+        communicate through specialised junctions called synapses.
+        Every message passed between neurons depends on a coordinated
+        collection of proteins and molecular processes.
+      </p>
 
-    <div class="brain-card">
-      <div class="mono">specimen / 001</div>
-      <h3>A neuron is never just a dot.</h3>
-      <div class="brain-art"></div>
+      <p>
+        In Alzheimer's disease, changes in neuronal function and
+        synaptic organisation are important areas of investigation.
+        But what happens to the genes involved in maintaining these
+        connections?
+      </p>
+
+      <p>
+        The project investigates the expression of synaptic signalling
+        genes across two neuronal populations: excitatory neurons and
+        inhibitory neurons.
+      </p>
     </div>
+
+    <div class="highlight-note">
+      <div class="note-label">THE CENTRAL QUESTION / 001</div>
+      <p>
+        How are genes associated with synaptic signalling expressed
+        across neuronal cell types in Alzheimer's disease compared
+        with reference samples?
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- BRAIN ANATOMY -->
+
+<section class="brain-section" id="anatomy">
+
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">01 / ANATOMICAL REFERENCE</div>
+      <h2>The human brain.</h2>
+    </div>
+    <div class="section-number">FIG. 001</div>
   </div>
 
-  <div class="stats">
+  <div class="brain-plate">
+
+    <div class="plate-top">
+      <span>NEUROANATOMICAL ARCHIVE</span>
+      <span>PLATE NO. 001</span>
+    </div>
+
+    <img
+      class="brain-image"
+      src="https://upload.wikimedia.org/wikipedia/commons/f/f3/PSM_V46_D168_Mesial_view_of_the_human_brain.jpg"
+      alt="Historical anatomical engraving of the human brain in medial section"
+      loading="lazy"
+    >
+
+    <div class="plate-caption">
+      <span><strong>FIGURE 01.</strong> Human brain, medial anatomical view.</span>
+      <span>NEUROANATOMICAL ARCHIVE / 001</span>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- FULL RESEARCH WALKTHROUGH -->
+
+<section class="section walkthrough" id="walkthrough">
+
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">02 / THE INVESTIGATION</div>
+      <h2>Follow the research.</h2>
+    </div>
+    <div class="section-number">02</div>
+  </div>
+
+  <p class="walk-intro">
+    The following sequence documents the stages completed in this project.
+    Each stage moves from a biological question to a
+    computational result. Open the sections and follow how
+    the data was explored, processed and compared.
+  </p>
+
+  <div class="walk-layout">
+
+    <aside class="walk-index">
+      <a href="#step1">01 / DATA SOURCE <span>↗</span></a>
+      <a href="#step2">02 / DONOR SELECTION <span>↗</span></a>
+      <a href="#step3">03 / QUALITY CHECKS <span>↗</span></a>
+      <a href="#step4">04 / CELL TYPES <span>↗</span></a>
+      <a href="#step5">05 / PSEUDOBULK <span>↗</span></a>
+      <a href="#step6">06 / GENE PANEL <span>↗</span></a>
+      <a href="#step7">07 / NORMALISATION <span>↗</span></a>
+      <a href="#step8">08 / COMPARISON <span>↗</span></a>
+      <a href="#step9">09 / INTERPRETATION <span>↗</span></a>
+    </aside>
+
+    <div class="walk-steps">
+
+      <!-- STEP 1 -->
+
+      <article class="walk-step reveal" id="step1">
+
+        <div class="step-top">
+          <span class="step-number">01</span>
+          <span class="step-tag">DATA SOURCE</span>
+        </div>
+
+        <h3>Where did the data come from?</h3>
+
+        <p>
+          The investigation began with the Seattle Alzheimer's Disease Brain Cell Atlas
+          (SEA-AD), a public research resource containing single-nucleus
+          transcriptomic data from human brain tissue.
+        </p>
+
+        <div class="step-detail">
+          <h4>WHAT IS SINGLE-NUCLEUS RNA SEQUENCING?</h4>
+          <p>
+            A cell uses RNA as part of the process of expressing its genes.
+            By sequencing RNA from individual cell nuclei, researchers
+            can examine patterns of gene expression across different
+            cell populations.
+          </p>
+          <br>
+          <p>
+            Instead of treating the brain as one uniform tissue sample,
+            this approach allows examination of the molecular profiles of different kinds
+            of neurons.
+          </p>
+        </div>
+
+        <div class="step-detail">
+          <h4>DATA EXPLORATION</h4>
+          <ul>
+            <li>Explored the public SEA-AD S3 data repository.</li>
+            <li>Identified 164 donor files across the available prefixes.</li>
+            <li>Identified 84 middle temporal gyrus donor files.</li>
+            <li>Retrieved the cohort metadata spreadsheet.</li>
+          </ul>
+        </div>
+
+        <div class="step-files">
+          <span class="file-chip">SEA-AD public data</span>
+          <span class="file-chip">Supplementary Table 1.xlsx</span>
+        </div>
+
+      </article>
+
+
+      <!-- STEP 2 -->
+
+      <article class="walk-step reveal" id="step2">
+
+        <div class="step-top">
+          <span class="step-number">02</span>
+          <span class="step-tag">SAMPLE SELECTION</span>
+        </div>
+
+        <h3>Choosing the four donors.</h3>
+
+        <p>
+          The metadata contained information about donors, including
+          neuropathology and cognitive status. Four middle temporal gyrus samples were selected for a manageable exploratory pilot.
+        </p>
+
+        <div class="step-detail">
+          <h4>THE SELECTED DONORS</h4>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>DONOR ID</th>
+                  <th>GROUP</th>
+                  <th>AGE</th>
+                  <th>SEX</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>H20.33.037</td>
+                  <td class="group-high">High AD + Dementia</td>
+                  <td>96</td>
+                  <td>Female</td>
+                </tr>
+                <tr>
+                  <td>H20.33.046</td>
+                  <td class="group-high">High AD + Dementia</td>
+                  <td>94</td>
+                  <td>Male</td>
+                </tr>
+                <tr>
+                  <td>H20.33.002</td>
+                  <td class="group-ref">Not AD + No dementia</td>
+                  <td>97</td>
+                  <td>Female</td>
+                </tr>
+                <tr>
+                  <td>H21.33.004</td>
+                  <td class="group-ref">Not AD + No dementia</td>
+                  <td>93</td>
+                  <td>Male</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="step-detail">
+          <h4>WHY ONLY FOUR?</h4>
+          <p>
+            The selected files were large, so the analysis kept the initial analysis
+            small enough to process and inspect. The four donors provide
+            two samples in each comparison group.
+          </p>
+          <br>
+          <p>
+            These groups differ in both neuropathology and cognitive
+            status. Therefore, this comparison cannot isolate the effect
+            of Alzheimer's pathology from dementia status.
+          </p>
+        </div>
+
+      </article>
+
+
+      <!-- STEP 3 -->
+
+      <article class="walk-step reveal" id="step3">
+
+        <div class="step-top">
+          <span class="step-number">03</span>
+          <span class="step-tag">QUALITY CONTROL</span>
+        </div>
+
+        <h3>Checking what the analysis downloaded.</h3>
+
+        <p>
+          Before comparing gene expression, the structure of each donor dataset was checked, including the structure
+          of each donor dataset. This included the number of nuclei,
+          the number of genes and the neuronal populations available.
+        </p>
+
+        <div class="step-detail">
+          <h4>DONOR-LEVEL NUCLEAR COUNTS</h4>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>DONOR</th>
+                  <th>TOTAL NUCLEI</th>
+                  <th>EXCITATORY</th>
+                  <th>INHIBITORY</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>H20.33.002</td><td>20,040</td><td>11,816</td><td>5,077</td></tr>
+                <tr><td>H20.33.037</td><td>4,823</td><td>2,681</td><td>1,158</td></tr>
+                <tr><td>H20.33.046</td><td>11,521</td><td>7,393</td><td>1,981</td></tr>
+                <tr><td>H21.33.004</td><td>15,157</td><td>8,187</td><td>4,161</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p style="margin-top:15px;">
+            Each donor dataset contained 36,601 genes.
+          </p>
+        </div>
+
+        <div class="step-detail">
+          <h4>WHY THIS MATTERS</h4>
+          <p>
+            A dataset can contain different numbers of nuclei per donor.
+            The analysis need to understand those differences before interpreting
+            expression values. A larger number of nuclei does not mean
+            that the analysis have more independent biological donors.
+          </p>
+        </div>
+
+        <div class="step-files">
+          <span class="file-chip">four_donor_neuronal_qc.csv</span>
+        </div>
+
+      </article>
+
+
+      <!-- STEP 4 -->
+
+      <article class="walk-step reveal" id="step4">
+
+        <div class="step-top">
+          <span class="step-number">04</span>
+          <span class="step-tag">CELL CLASSIFICATION</span>
+        </div>
+
+        <h3>Separating two neuronal populations.</h3>
+
+        <p>
+          The analysis focused on excitatory and inhibitory neurons. These
+          populations play different roles in communication across
+          neural circuits.
+        </p>
+
+        <div class="step-detail">
+          <h4>EXCITATORY NEURONS</h4>
+          <p>
+            These neurons generally increase the likelihood that
+            their target cells will become active. Glutamate is the
+            major excitatory neurotransmitter in the brain.
+          </p>
+        </div>
+
+        <div class="step-detail">
+          <h4>INHIBITORY NEURONS</h4>
+          <p>
+            These neurons generally reduce the likelihood of activity
+            in their target cells. GABA is the major inhibitory
+            neurotransmitter in the brain.
+          </p>
+        </div>
+
+        <div class="step-detail">
+          <h4>POPULATION COUNTS</h4>
+          <p>
+            30,077 excitatory nuclei and 12,377 inhibitory nuclei
+            were included across the four selected donors.
+          </p>
+        </div>
+
+      </article>
+
+
+      <!-- STEP 5 -->
+
+      <article class="walk-step reveal" id="step5">
+
+        <div class="step-top">
+          <span class="step-number">05</span>
+          <span class="step-tag">PSEUDOBULK AGGREGATION</span>
+        </div>
+
+        <h3>Turning thousands of nuclei into donor profiles.</h3>
+
+        <p>
+          This was one of the important computational stages.
+          Rather than treating every nucleus as an independent
+          biological replicate, raw gene counts were aggregated
+          within each donor and neuronal population.
+        </p>
+
+        <div class="step-detail">
+          <h4>WHAT IS PSEUDOBULK?</h4>
+          <p>
+            Imagine thousands of individual nuclei from one donor.
+            Each nucleus has its own gene-count profile. Pseudobulk
+            aggregation adds the raw counts for each gene across
+            the selected nuclei from that donor.
+          </p>
+          <br>
+          <p>
+            The result is one combined expression profile per donor
+            for each neuronal population.
+          </p>
+        </div>
+
+        <div class="step-detail">
+          <h4>EXCITATORY PSEUDOBULK SUMMARY</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>DONOR</th>
+                  <th>GROUP</th>
+                  <th>NUCLEI</th>
+                  <th>TOTAL UMI COUNTS</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>H20.33.002</td><td class="group-ref">Not AD</td><td>11,816</td><td>458,330,764</td></tr>
+                <tr><td>H20.33.037</td><td class="group-high">High AD</td><td>2,681</td><td>32,030,644</td></tr>
+                <tr><td>H20.33.046</td><td class="group-high">High AD</td><td>7,393</td><td>173,781,278</td></tr>
+                <tr><td>H21.33.004</td><td class="group-ref">Not AD</td><td>8,187</td><td>454,865,970</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="step-detail">
+          <h4>THE OUTPUT</h4>
+          <p>
+            The excitatory pseudobulk matrix contained four donor
+            rows and 36,601 gene columns.
+          </p>
+          <pre class="code-snippet">PSEUDOBULK MATRIX
+(4 donors, 36601 genes)
+
+Rows    = individual donors
+Columns = genes
+Values  = aggregated raw UMI counts</pre>
+        </div>
+
+        <div class="step-files">
+          <span class="file-chip">excitatory_pseudobulk_counts.csv</span>
+          <span class="file-chip">inhibitory_pseudobulk_counts.csv</span>
+          <span class="file-chip">excitatory_pseudobulk_summary.csv</span>
+        </div>
+
+      </article>
+
+
+      <!-- STEP 6 -->
+
+      <article class="walk-step reveal" id="step6">
+
+        <div class="step-top">
+          <span class="step-number">06</span>
+          <span class="step-tag">GENE SELECTION</span>
+        </div>
+
+        <h3>Why these 37 genes?</h3>
+
+        <p>
+          The complete expression matrix contained 36,601 genes.
+          The analysis then focused on a curated panel of 37 genes connected
+          to synaptic communication, organisation and plasticity.
+        </p>
+
+        <div class="step-detail">
+          <h4>THE GENE GROUPS</h4>
+          <ul>
+            <li><strong>Vesicle release:</strong> SYN1, SYP, SNAP25, STX1A, VAMP2, SYT1, RAB3A, UNC13A, STXBP1.</li>
+            <li><strong>Synaptic scaffolding:</strong> DLG4, HOMER1, SHANK1, SHANK2, SHANK3.</li>
+            <li><strong>Glutamate receptors:</strong> GRIN1, GRIN2A, GRIN2B, GRIA1, GRIA2, GRIA3.</li>
+            <li><strong>GABA receptors:</strong> GABRA1, GABRA2, GABRB2, GABRG2.</li>
+            <li><strong>Ion channels:</strong> CACNA1C, CACNA1D, SCN1A, SCN2A.</li>
+            <li><strong>Plasticity and signalling:</strong> CAMK2A, CAMK2B, BDNF, ARC.</li>
+            <li><strong>Synaptic organisation:</strong> NRXN1, NRXN3, NLGN1, NLGN3, PCLO.</li>
+          </ul>
+        </div>
+
+        <div class="gene-cloud">
+          <span class="gene">SYN1</span>
+          <span class="gene">SYP</span>
+          <span class="gene">SNAP25</span>
+          <span class="gene">STX1A</span>
+          <span class="gene">VAMP2</span>
+          <span class="gene">SYT1</span>
+          <span class="gene">RAB3A</span>
+          <span class="gene">DLG4</span>
+          <span class="gene">HOMER1</span>
+          <span class="gene">SHANK1</span>
+          <span class="gene">SHANK2</span>
+          <span class="gene">SHANK3</span>
+          <span class="gene">GRIN1</span>
+          <span class="gene">GRIN2A</span>
+          <span class="gene">GRIN2B</span>
+          <span class="gene">GRIA1</span>
+          <span class="gene">GRIA2</span>
+          <span class="gene">GRIA3</span>
+          <span class="gene">GABRA1</span>
+          <span class="gene">GABRA2</span>
+          <span class="gene">GABRB2</span>
+          <span class="gene">GABRG2</span>
+          <span class="gene">CACNA1C</span>
+          <span class="gene">CACNA1D</span>
+          <span class="gene">SCN1A</span>
+          <span class="gene">SCN2A</span>
+          <span class="gene">CAMK2A</span>
+          <span class="gene">CAMK2B</span>
+          <span class="gene">BDNF</span>
+          <span class="gene">ARC</span>
+          <span class="gene">NRXN1</span>
+          <span class="gene">NRXN3</span>
+          <span class="gene">NLGN1</span>
+          <span class="gene">NLGN3</span>
+          <span class="gene">PCLO</span>
+          <span class="gene">UNC13A</span>
+          <span class="gene">STXBP1</span>
+        </div>
+
+        <div class="step-detail">
+          <h4>A SMALL NAMING DETAIL</h4>
+          <p>
+            PSD-95 is commonly used as the name of a synaptic
+            scaffolding protein. Its corresponding gene symbol
+            in this analysis is DLG4.
+          </p>
+        </div>
+
+      </article>
+
+
+      <!-- STEP 7 -->
+
+      <article class="walk-step reveal" id="step7">
+
+        <div class="step-top">
+          <span class="step-number">07</span>
+          <span class="step-tag">NORMALISATION</span>
+        </div>
+
+        <h3>Making expression profiles comparable.</h3>
+
+        <p>
+          Raw counts can differ because samples contain different
+          numbers of nuclei and different total sequencing counts.
+          Counts per million (CPM) were therefore calculated before
+          applying a logarithmic transformation.
+        </p>
+
+        <div class="step-detail">
+          <h4>THE NORMALISATION STEPS</h4>
+
+          <p><strong>Step A: CPM</strong></p>
+          <pre class="code-snippet">CPM = (gene count / total sample counts) × 1,000,000</pre>
+
+          <p style="margin-top:18px;"><strong>Step B: Log transformation</strong></p>
+          <pre class="code-snippet">log2(CPM + 1)</pre>
+
+          <p style="margin-top:18px;">
+            The logarithmic transformation helps make expression
+            values easier to visualise and compare across a wide range.
+          </p>
+        </div>
+
+        <div class="step-detail">
+          <h4>WHY ADD ONE?</h4>
+          <p>
+            The addition of one allows zero-count values to remain
+            defined when the logarithm is calculated.
+          </p>
+        </div>
+
+        <div class="step-files">
+          <span class="file-chip">synaptic_gene_logCPM.csv</span>
+          <span class="file-chip">synaptic_gene_group_comparison.csv</span>
+          <span class="file-chip">inhibitory_synaptic_gene_comparison.csv</span>
+        </div>
+
+      </article>
+
+
+      <!-- STEP 8 -->
+
+      <article class="walk-step reveal" id="step8">
+
+        <div class="step-top">
+          <span class="step-number">08</span>
+          <span class="step-tag">COMPARATIVE ANALYSIS</span>
+        </div>
+
+        <h3>Comparing the two neuronal populations.</h3>
+
+        <p>
+          Once the expression values were calculated, the analysis generated
+          heatmaps and donor-level comparisons. The analysis also compared
+          the descriptive difference between the High AD group
+          and the Not AD group for each gene.
+        </p>
+
+        <div class="step-detail">
+          <h4>HOW TO READ THE DIFFERENCE</h4>
+          <pre class="code-snippet">Group difference =
+
+Mean log2(CPM + 1) in High AD group
+-
+Mean log2(CPM + 1) in Not AD group</pre>
+
+          <p style="margin-top:15px;">
+            A positive value means the selected High AD group had
+            a higher average transformed expression value for that
+            gene. A negative value means it had a lower value.
+          </p>
+        </div>
+
+        <div class="step-detail">
+          <h4>WHAT WAS GENERATED</h4>
+          <ul>
+            <li>Excitatory synaptic gene heatmap.</li>
+            <li>Inhibitory synaptic gene heatmap.</li>
+            <li>Donor-level expression plots.</li>
+            <li>Excitatory versus inhibitory comparison.</li>
+          </ul>
+        </div>
+
+      </article>
+
+
+      <!-- STEP 9 -->
+
+      <article class="walk-step reveal" id="step9">
+
+        <div class="step-top">
+          <span class="step-number">09</span>
+          <span class="step-tag">INTERPRETATION</span>
+        </div>
+
+        <h3>What do the patterns suggest?</h3>
+
+        <p>
+          Several genes involved in synaptic vesicle release and
+          synaptic organisation showed positive descriptive
+          differences in both neuronal populations. Other genes
+          showed different directions across the two cell types.
+        </p>
+
+        <div class="step-detail">
+          <h4>THE IMPORTANT DISTINCTION</h4>
+          <p>
+            These are expression patterns in a small pilot dataset.
+            They do not demonstrate that synaptic transmission
+            increased or decreased, and they do not establish
+            a statistically significant Alzheimer's disease effect.
+          </p>
+        </div>
+
+        <p style="margin-top:20px;">
+          The next stage is to strengthen the analysis with more
+          biological replicates, appropriate statistical modelling
+          and a more detailed investigation of cell-type-specific
+          molecular pathways.
+        </p>
+
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- DATA SUMMARY -->
+
+<section class="section data-section" id="data">
+
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">03 / THE DATA IN NUMBERS</div>
+      <h2>What has been processed.</h2>
+    </div>
+    <div class="section-number">03</div>
+  </div>
+
+  <div class="stat-grid">
+
+    <div class="stat">
+      <strong>84</strong>
+      <span>Middle temporal gyrus donor files identified</span>
+    </div>
+
     <div class="stat">
       <strong>04</strong>
-      <span>Donors</span>
+      <span>Donors selected for the exploratory pilot</span>
     </div>
+
     <div class="stat">
-      <strong>37</strong>
-      <span>Synaptic genes</span>
+      <strong>30,077</strong>
+      <span>Excitatory neuronal nuclei</span>
     </div>
+
     <div class="stat">
-      <strong>02</strong>
-      <span>Neuronal populations</span>
+      <strong>12,377</strong>
+      <span>Inhibitory neuronal nuclei</span>
     </div>
-    <div class="stat">
-      <strong>01</strong>
-      <span>Exploratory pilot</span>
+
+  </div>
+
+  <div style="margin-top:50px;">
+    <div class="eyebrow">DONOR DISTRIBUTION</div>
+    <h3 style="font-family:'Playfair Display';font-size:30px;margin:12px 0;">
+      Four samples. Two comparison groups.
+    </h3>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>DONOR</th>
+            <th>GROUP</th>
+            <th>EXCITATORY NUCLEI</th>
+            <th>INHIBITORY NUCLEI</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>H20.33.037</td><td class="group-high">High AD</td><td>2,681</td><td>1,158</td></tr>
+          <tr><td>H20.33.046</td><td class="group-high">High AD</td><td>7,393</td><td>1,981</td></tr>
+          <tr><td>H20.33.002</td><td class="group-ref">Not AD</td><td>11,816</td><td>5,077</td></tr>
+          <tr><td>H21.33.004</td><td class="group-ref">Not AD</td><td>8,187</td><td>4,161</td></tr>
+        </tbody>
+      </table>
     </div>
+  </div>
+
+</section>
+
+
+<!-- COMPUTATIONAL PIPELINE -->
+
+<section class="section process-section reveal">
+
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">04 / COMPUTATIONAL PIPELINE</div>
+      <h2>How the analysis moved.</h2>
+    </div>
+    <div class="section-number">04</div>
+  </div>
+
+  <div class="process-flow">
+
+    <div class="process-box">
+      <span>01 / INPUT</span>
+      <h3>H5AD files</h3>
+      <p>Single-nucleus gene expression datasets.</p>
+    </div>
+
+    <div class="process-box">
+      <span>02 / FILTER</span>
+      <h3>Cell types</h3>
+      <p>Excitatory and inhibitory nuclei.</p>
+    </div>
+
+    <div class="process-box">
+      <span>03 / AGGREGATE</span>
+      <h3>Pseudobulk</h3>
+      <p>Raw counts combined by donor.</p>
+    </div>
+
+    <div class="process-box">
+      <span>04 / TRANSFORM</span>
+      <h3>LogCPM</h3>
+      <p>Normalised expression values.</p>
+    </div>
+
+    <div class="process-box">
+      <span>05 / OUTPUT</span>
+      <h3>Comparisons</h3>
+      <p>Tables, heatmaps and figures.</p>
+    </div>
+
   </div>
 </section>
 
-<section class="dark-section" id="method">
-  <div class="section-head">
+
+<!-- GENE PANEL -->
+
+<section class="section gene-section" id="genes">
+
+  <div class="section-heading">
     <div>
-      <div class="mono">02 / how the investigation works</div>
-      <h2>From cells<br>to signals.</h2>
+      <div class="eyebrow">05 / MOLECULAR TARGETS</div>
+      <h2>The 37-gene panel.</h2>
     </div>
-    <div class="section-number">METHOD / 001</div>
+    <div class="section-number">05</div>
   </div>
 
-  <div class="method-grid">
-    <div class="method">
-      <div class="mono">step 01</div>
-      <h3>Collect</h3>
-      <p>SEA-AD single-nucleus RNA sequencing data from the middle temporal gyrus.</p>
-    </div>
+  <p class="gene-note">
+    These genes were selected because they are associated with
+    different parts of synaptic communication. The symbols below identify the selected molecular targets. The groupings below describe
+    their broad biological associations, not exclusive functions.
+  </p>
 
-    <div class="method">
-      <div class="mono">step 02</div>
-      <h3>Separate</h3>
-      <p>Identify glutamatergic and GABAergic neuronal populations.</p>
-    </div>
-
-    <div class="method">
-      <div class="mono">step 03</div>
-      <h3>Aggregate</h3>
-      <p>Combine raw UMI counts by donor to create pseudobulk expression profiles.</p>
-    </div>
-
-    <div class="method">
-      <div class="mono">step 04</div>
-      <h3>Compare</h3>
-      <p>Normalise expression and explore differences across the two donor groups.</p>
-    </div>
+  <div class="gene-cloud">
+    <span class="gene" title="Synapsin I">SYN1</span>
+    <span class="gene" title="Synaptophysin">SYP</span>
+    <span class="gene" title="Synaptosomal-associated protein 25">SNAP25</span>
+    <span class="gene" title="Syntaxin 1A">STX1A</span>
+    <span class="gene" title="Vesicle-associated membrane protein 2">VAMP2</span>
+    <span class="gene" title="Synaptotagmin 1">SYT1</span>
+    <span class="gene" title="RAB3A">RAB3A</span>
+    <span class="gene" title="Discs large MAGUK scaffold protein 4">DLG4</span>
+    <span class="gene">HOMER1</span>
+    <span class="gene">SHANK1</span>
+    <span class="gene">SHANK2</span>
+    <span class="gene">SHANK3</span>
+    <span class="gene">GRIN1</span>
+    <span class="gene">GRIN2A</span>
+    <span class="gene">GRIN2B</span>
+    <span class="gene">GRIA1</span>
+    <span class="gene">GRIA2</span>
+    <span class="gene">GRIA3</span>
+    <span class="gene">GABRA1</span>
+    <span class="gene">GABRA2</span>
+    <span class="gene">GABRB2</span>
+    <span class="gene">GABRG2</span>
+    <span class="gene">CACNA1C</span>
+    <span class="gene">CACNA1D</span>
+    <span class="gene">SCN1A</span>
+    <span class="gene">SCN2A</span>
+    <span class="gene">CAMK2A</span>
+    <span class="gene">CAMK2B</span>
+    <span class="gene">BDNF</span>
+    <span class="gene">ARC</span>
+    <span class="gene">NRXN1</span>
+    <span class="gene">NRXN3</span>
+    <span class="gene">NLGN1</span>
+    <span class="gene">NLGN3</span>
+    <span class="gene">PCLO</span>
+    <span class="gene">UNC13A</span>
+    <span class="gene">STXBP1</span>
   </div>
+
 </section>
 
-<section class="diagram-section">
-  <div class="section-head">
+
+<!-- RESULTS -->
+
+<section class="section results-section" id="results">
+
+  <div class="section-heading">
     <div>
-      <div class="mono">03 / the data journey</div>
-      <h2>A tiny map<br>of the process.</h2>
+      <div class="eyebrow">06 / RESULTS ARCHIVE</div>
+      <h2>What appeared in the data?</h2>
     </div>
-    <div class="section-number">DATA FLOW / 001</div>
-  </div>
-
-  <div class="diagram">
-    <div class="mono">our analysis pipeline</div>
-
-    <div class="diagram-flow">
-      <div class="diagram-node">SEA-AD<br>dataset</div>
-      <div class="arrow">→</div>
-      <div class="diagram-node">Neuronal<br>selection</div>
-      <div class="arrow">→</div>
-      <div class="diagram-node">Pseudobulk<br>counts</div>
-      <div class="arrow">→</div>
-      <div class="diagram-node">Gene<br>comparison</div>
-    </div>
-
-    <div class="diagram-caption">
-      SINGLE-NUCLEUS RNA → DONOR-LEVEL EXPRESSION → EXPLORATORY ANALYSIS
-    </div>
-  </div>
-</section>
-
-<section class="results-section" id="results">
-  <div class="section-head">
-    <div>
-      <div class="mono">04 / things we found</div>
-      <h2>The data<br>speaks.</h2>
-    </div>
-    <div class="section-number">RESULTS / 001</div>
+    <div class="section-number">06</div>
   </div>
 
   <p class="result-intro">
-    We examined 37 synaptic genes and compared average
-    log2(CPM + 1) expression between two High AD donors
-    and two Not AD reference donors.
-    These are exploratory group differences, not statistical
-    tests of disease effects.
+    The average log2(CPM + 1) values were compared between the
+    selected High AD and Not AD donor groups. The values below
+    are descriptive group differences, not statistical tests.
   </p>
 
-  <div class="figure">
-    <img
-      src="results/figures/excitatory_vs_inhibitory_comparison.png"
-      alt="Heatmap comparing synaptic gene expression differences across excitatory and inhibitory neurons"
-      loading="lazy"
-    >
-    <div class="figure-caption">
-      <strong>FIG 01 — Excitatory vs inhibitory</strong>
-      <span>Combined expression differences / log2 CPM</span>
+  <div class="result-highlight">
+
+    <div class="result-number">
+      <span>EXCITATORY / VAMP2</span>
+      <strong>+1.296</strong>
+      <small>High AD minus Not AD</small>
     </div>
+
+    <div class="result-number">
+      <span>INHIBITORY / VAMP2</span>
+      <strong>+1.228</strong>
+      <small>High AD minus Not AD</small>
+    </div>
+
   </div>
 
-  <div class="figure-grid">
-    <div class="figure">
-      <img
-        src="results/figures/synaptic_gene_heatmap.png"
-        alt="Excitatory neuron synaptic gene expression heatmap"
-        loading="lazy"
-      >
-      <div class="figure-caption">
-        <strong>FIG 02 — Excitatory neurons</strong>
-        <p>Expression patterns across the four donors.</p>
-      </div>
-    </div>
+  <div class="finding-list">
 
-    <div class="figure">
-      <img
-        src="results/figures/inhibitory_synaptic_heatmap.png"
-        alt="Inhibitory neuron synaptic gene expression heatmap"
-        loading="lazy"
-      >
-      <div class="figure-caption">
-        <strong>FIG 03 — Inhibitory neurons</strong>
-        <p>Expression patterns across the four donors.</p>
-      </div>
-    </div>
-
-    <div class="figure">
-      <img
-        src="results/figures/donor_level_synaptic_expression.png"
-        alt="Individual donor excitatory synaptic gene expression plot"
-        loading="lazy"
-      >
-      <div class="figure-caption">
-        <strong>FIG 04 — Individual donors</strong>
-        <p>Excitatory-neuron expression comparison.</p>
-      </div>
-    </div>
-
-    <div class="figure">
-      <img
-        src="results/figures/inhibitory_donor_comparison.png"
-        alt="Individual donor inhibitory synaptic gene expression plot"
-        loading="lazy"
-      >
-      <div class="figure-caption">
-        <strong>FIG 05 — Inhibitory donors</strong>
-        <p>Inhibitory-neuron expression comparison.</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="findings">
     <div class="finding">
-      <div class="mono">observation / 01</div>
-      <h3>VAMP2 ↑</h3>
+      <strong>VAMP2</strong>
       <p>
-        Higher average expression in both neuronal populations
-        in the High AD donor group.
+        Showed a positive descriptive difference in both excitatory
+        and inhibitory populations. VAMP2 encodes a protein involved
+        in synaptic vesicle fusion.
       </p>
-      <div class="gene-list">
-        <span class="gene">SYN1</span>
-        <span class="gene">STX1A</span>
-        <span class="gene">RAB3A</span>
-        <span class="gene">GRIN1</span>
-      </div>
     </div>
 
     <div class="finding">
-      <div class="mono">observation / 02</div>
-      <h3>BDNF ↓</h3>
+      <strong>SYN1</strong>
       <p>
-        Lower average expression in both neuronal populations
-        in the High AD donor group.
+        Showed positive differences in both neuronal populations.
+        Synapsin I is associated with synaptic vesicle organisation.
       </p>
-      <div class="gene-list">
-        <span class="gene">BDNF</span>
-        <span class="gene">CAMK2A</span>
-      </div>
     </div>
+
+    <div class="finding">
+      <strong>SYP</strong>
+      <p>
+        Also showed positive differences in both populations.
+        Synaptophysin is a synaptic vesicle membrane protein.
+      </p>
+    </div>
+
+    <div class="finding">
+      <strong>STX1A</strong>
+      <p>
+        Showed positive differences in both populations.
+        Syntaxin 1A participates in the machinery involved in
+        vesicle fusion.
+      </p>
+    </div>
+
+    <div class="finding">
+      <strong>GRIN1</strong>
+      <p>
+        Showed positive differences in both populations.
+        GRIN1 encodes an essential subunit of NMDA-type glutamate
+        receptors.
+      </p>
+    </div>
+
+    <div class="finding">
+      <strong>BDNF</strong>
+      <p>
+        Showed a negative descriptive difference in both populations.
+        BDNF is involved in neuronal development and plasticity.
+      </p>
+    </div>
+
   </div>
+
+
+  <div class="eyebrow" style="margin-top:65px;">VISUAL RESULTS / FIGURES 02–06</div>
+
+  <div class="figures-grid">
+
+    <figure class="figure">
+      <img src="results/figures/synaptic_gene_heatmap.png"
+           alt="Excitatory neuronal synaptic gene expression heatmap"
+           loading="lazy">
+      <figcaption>
+        FIG. 02 / EXCITATORY NEURONS — SYNAPTIC GENE EXPRESSION
+      </figcaption>
+    </figure>
+
+    <figure class="figure">
+      <img src="results/figures/inhibitory_synaptic_heatmap.png"
+           alt="Inhibitory neuronal synaptic gene expression heatmap"
+           loading="lazy">
+      <figcaption>
+        FIG. 03 / INHIBITORY NEURONS — SYNAPTIC GENE EXPRESSION
+      </figcaption>
+    </figure>
+
+    <figure class="figure figure-wide">
+      <img src="results/figures/excitatory_vs_inhibitory_comparison.png"
+           alt="Comparison of excitatory and inhibitory expression"
+           loading="lazy">
+      <figcaption>
+        FIG. 04 / EXCITATORY VS INHIBITORY — COMPARATIVE EXPRESSION
+      </figcaption>
+    </figure>
+
+    <figure class="figure">
+      <img src="results/figures/donor_level_synaptic_expression.png"
+           alt="Donor-level excitatory expression"
+           loading="lazy">
+      <figcaption>
+        FIG. 05 / DONOR-LEVEL EXCITATORY EXPRESSION
+      </figcaption>
+    </figure>
+
+    <figure class="figure">
+      <img src="results/figures/inhibitory_donor_comparison.png"
+           alt="Donor-level inhibitory expression"
+           loading="lazy">
+      <figcaption>
+        FIG. 06 / DONOR-LEVEL INHIBITORY EXPRESSION
+      </figcaption>
+    </figure>
+
+  </div>
+
 </section>
 
-<section class="limit-section" id="notes">
-  <div class="section-head">
-    <div>
-      <div class="mono">05 / the fine print</div>
-      <h2>Science needs<br>footnotes.</h2>
-    </div>
-    <div class="section-number">RESEARCH NOTES / 001</div>
-  </div>
 
-  <div class="limit-grid">
+<!-- LIMITATIONS -->
+
+<section class="section limitations">
+
+  <div class="eyebrow">07 / SCIENTIFIC INTERPRETATION</div>
+
+  <h2 class="big-heading" style="margin-bottom:30px;">
+    What the data cannot tell the project.
+  </h2>
+
+  <div class="limitations-card">
+
+    <h3>A pilot, not a conclusion.</h3>
+
     <p>
-      This is an exploratory pilot, not a definitive Alzheimer's
-      differential-expression study. The four donors provide a
-      starting point for investigating patterns, not enough
-      biological replication for reliable statistical inference.
-      <br><br>
-      Gene expression is not a direct measurement of neuronal
-      firing or synaptic activity. We need larger, better-matched
-      cohorts before drawing disease-specific conclusions.
+      This project is an exploratory analysis based on four donors:
+      two in the High AD + Dementia group and two in the Not AD +
+      No dementia group. This is a small biological sample and
+      cannot support strong general conclusions about Alzheimer's
+      disease.
     </p>
 
-    <ul class="limit-list">
-      <li>Four donors in total, two per group.</li>
-      <li>High AD donors also had dementia.</li>
-      <li>Reference donors had no dementia and no AD pathology.</li>
-      <li>CPM comparisons are descriptive.</li>
-      <li>No statistical significance is claimed.</li>
+    <ul>
+      <li>
+        Neuropathology and cognitive status differ together between
+        the selected groups, so their individual effects cannot
+        be separated here.
+      </li>
+      <li>
+        Nuclei are not independent biological replicates. The
+        donor is the biological unit in this pseudobulk comparison.
+      </li>
+      <li>
+        Expression differences are not equivalent to changes in
+        neuronal firing or synaptic transmission.
+      </li>
+      <li>
+        Larger donor cohorts and appropriate statistical modelling
+        are needed before drawing stronger conclusions.
+      </li>
     </ul>
+
   </div>
+
 </section>
 
-<footer class="footer">
-  <div class="mono">end of notebook / beginning of more questions</div>
-  <h2>KEEP<br>LOOKING.</h2>
 
-  <div class="footer-bottom">
-    <span>NEURAL CODES ✳ 2026</span>
-    <span>MADE WITH DATA, CURIOSITY & A LITTLE CHAOS.</span>
-    <span>研究ノート</span>
+<!-- WHAT NEXT -->
+
+<section class="section next-section">
+
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">08 / BEYOND THE PILOT</div>
+      <h2>Where the research goes next.</h2>
+    </div>
+    <div class="section-number">08</div>
   </div>
+
+  <div class="next-grid">
+
+    <article class="next-card">
+      <span>NEXT / 001</span>
+      <h3>Expand the cohort</h3>
+      <p>
+        Include more donors to improve biological replication
+        and investigate variation between individuals.
+      </p>
+    </article>
+
+    <article class="next-card">
+      <span>NEXT / 002</span>
+      <h3>Statistical modelling</h3>
+      <p>
+        Use donor-level analysis and appropriate models to
+        investigate group differences more rigorously.
+      </p>
+    </article>
+
+    <article class="next-card">
+      <span>NEXT / 003</span>
+      <h3>Pathway investigation</h3>
+      <p>
+        Explore how groups of synaptic genes relate to
+        molecular pathways and neuronal cell identity.
+      </p>
+    </article>
+
+  </div>
+
+</section>
+
+</main>
+
+
+<footer>
+  <span>THE SYNAPTIC INDEX / 001</span>
+  <span>MOLECULAR ARCHITECTURE OF NEURAL COMMUNICATION</span>
+  <span>2026</span>
 </footer>
 
+
 <script>
-// Gentle reveal animation as sections enter the screen
-const revealItems = document.querySelectorAll(
-  '.figure, .method, .finding, .stat, .diagram'
-);
 
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.style.opacity = 1;
-      entry.target.style.transform = 'translateY(0)';
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.08 });
+/* MOBILE NAVIGATION */
 
-revealItems.forEach(item => {
-  item.style.opacity = 0;
-  item.style.transform = 'translateY(18px)';
-  item.style.transition = 'opacity .7s ease, transform .7s ease';
-  observer.observe(item);
+const menuButton = document.getElementById("menuButton");
+const navLinks = document.getElementById("navLinks");
+
+menuButton.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+
+  menuButton.textContent =
+    navLinks.classList.contains("open") ? "CLOSE −" : "MENU +";
 });
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuButton.textContent = "MENU +";
+  });
+});
+
+
+/* READING PROGRESS BAR */
+
+const progressFill = document.getElementById("progressFill");
+
+function updateProgress() {
+  const scrollTop = window.scrollY;
+  const pageHeight =
+    document.documentElement.scrollHeight - window.innerHeight;
+
+  const progress = pageHeight > 0
+    ? (scrollTop / pageHeight) * 100
+    : 0;
+
+  progressFill.style.width = progress + "%";
+}
+
+window.addEventListener("scroll", updateProgress);
+updateProgress();
+
+
+/* SCROLL REVEAL ANIMATIONS */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+
+  const revealObserver = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.12
+    }
+  );
+
+  revealElements.forEach(element => {
+    revealObserver.observe(element);
+  });
+
+} else {
+  revealElements.forEach(element => {
+    element.classList.add("visible");
+  });
+}
+
 </script>
 
 </body>
